@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Research Agent</title>
+</head>
+
+<body>
+
+<h2>AI Research Assistant</h2>
+
+<input id="topic" placeholder="Enter topic">
+<button onclick="research()">Generate</button>
+
+<pre id="output"></pre>
+
+<script>
+
+async function research(){
+
+const topic = document.getElementById("topic").value;
+
+const response = await fetch("http://127.0.0.1:8000/research",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({topic:topic})
+});
+
+const data = await response.json();
+
+document.getElementById("output").innerText =
+data.report + "\n\nSources:\n" + data.sources.join("\n");
+
+}
+
+</script>
+
+</body>
+</html>
